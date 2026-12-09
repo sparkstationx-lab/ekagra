@@ -1,0 +1,61 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Jost", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --color-ekanga-navy: #2A4A6F;
+  --color-ekanga-saffron: #F49557;
+  --color-ekanga-sage: #C4D8B7;
+  --color-ekanga-sage-dark: #71925D;
+  --color-ekanga-cream: #FCFEE6;
+  --color-ekanga-paper: #FCFBF5;
+  --color-ekanga-ink: #1A0000;
+  --color-ekanga-charcoal: #252525;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+}
+
+@keyframes ekanga-marquee {
+  0% {
+    transform: translate3d(0%, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-ekanga-marquee {
+  display: flex;
+  width: max-content;
+  animation: ekanga-marquee 32s linear infinite;
+}
+
+.animate-ekanga-marquee:hover {
+  animation-play-state: paused;
+}
+
+.animate-ekanga-marquee-slow {
+  display: flex;
+  width: max-content;
+  animation: ekanga-marquee 40s linear infinite;
+}
+
+.animate-ekanga-marquee-slow:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-ekanga-marquee,
+  .animate-ekanga-marquee-slow {
+    animation: none;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
