@@ -1,51 +1,49 @@
 import React, { useEffect, useState } from 'react';
 import { ChevronLeft, ChevronRight, ArrowRight } from 'lucide-react';
-import { CollectionId, HERO_IMAGES } from '../data/ekangaData';
+import { PORTFOLIO_IMAGES } from '../data/sakshamData';
 
 interface HeroSlideshowProps {
-  onShopCollection: (collection: CollectionId) => void;
-  onOpenFeaturedProduct: () => void;
-  onOpenCombo: () => void;
+  onExploreGallery: () => void;
+  onOpenEnquiry: (prefillFormat?: string) => void;
 }
 
 const SLIDES = [
   {
-    id: 'wall-art',
-    kicker: 'Ekanga Studio Collection',
-    title: 'Spiritual Wall Art Collection in Bloom',
+    id: 'corporate-desk',
+    kicker: 'Saksham Calendars · Print Portfolio',
+    title: 'Bespoke Corporate & Cultural Calendar Printing',
     description:
-      'Museum-grade archival prints of Krishna, Radha & sacred traditions crafted to bring quiet reverence into modern living rooms.',
-    ctaLabel: 'Explore Wall Decor',
-    image: HERO_IMAGES.wallArtBloom,
-    actionType: 'wall' as const,
+      'Precision 4-color offset printing, archival 170–350 GSM paper stocks, and custom wire-o binding tailored for forward-thinking enterprises.',
+    primaryLabel: 'Get a Quote',
+    secondaryLabel: 'Explore Gallery',
+    image: PORTFOLIO_IMAGES.deskConference,
+    formatPrefill: 'Tabletop Desk Tent',
   },
   {
-    id: 'krishnapath',
-    kicker: 'Trusted by 1.5 Lakh+ Souls',
-    title: 'Krishna Path — Gita Shlok Jars',
+    id: 'wall-series',
+    kicker: 'Offset Precision & Archival Paper',
+    title: 'Multi-Sheet Wall & Heritage Calendars',
     description:
-      '64 handpicked Bhagavad Gita verses color-coded by human emotion. Pick a scroll each morning for timeless clarity and inner peace.',
-    ctaLabel: 'Shop Gita Jars',
-    image: HERO_IMAGES.krishnapathJar,
-    actionType: 'jars' as const,
+      'Large-format hanging editions engineered for vibrant halftone clarity, bilingual Devanagari typesetting, and effortless 12-month durability.',
+    primaryLabel: 'Send an Enquiry',
+    secondaryLabel: 'Explore Gallery',
+    image: PORTFOLIO_IMAGES.wallSeries,
+    formatPrefill: 'Wall Spiral Calendar',
   },
   {
-    id: 'super-combo',
-    kicker: 'Morning Wisdom · Evening Calm',
-    title: 'Two Sacred Rituals in One Mindful Box',
+    id: 'specialty-finishes',
+    kicker: 'Brass Die Tooling & Pantone® Proofing',
+    title: 'Foil Stamping, Blind Embossing & Spot UV',
     description:
-      'Pair your emotion-guided Krishnapath Gita Shlok Jar with a beginner-friendly Paint By Number spiritual canvas kit.',
-    ctaLabel: 'Shop Super Combo · ₹799',
-    image: HERO_IMAGES.superCombo,
-    actionType: 'combo' as const,
+      'Elevate annual corporate gifting with metallic hot-foil covers, soft-touch velvet lamination, and tactile embossed brand monograms.',
+    primaryLabel: 'Get a Quote',
+    secondaryLabel: 'Explore Gallery',
+    image: PORTFOLIO_IMAGES.foilSamples,
+    formatPrefill: 'Foil & Specialty Edition',
   },
 ];
 
-export function HeroSlideshow({
-  onShopCollection,
-  onOpenFeaturedProduct,
-  onOpenCombo,
-}: HeroSlideshowProps) {
+export function HeroSlideshow({ onExploreGallery, onOpenEnquiry }: HeroSlideshowProps) {
   const [current, setCurrent] = useState(0);
 
   useEffect(() => {
@@ -57,14 +55,8 @@ export function HeroSlideshow({
 
   const slide = SLIDES[current];
 
-  const handleCta = () => {
-    if (slide.actionType === 'wall') onShopCollection('ekangas-wall-decor');
-    else if (slide.actionType === 'jars') onOpenFeaturedProduct();
-    else onOpenCombo();
-  };
-
   return (
-    <section className="relative w-full overflow-hidden bg-[#1D2838]">
+    <section id="home" className="relative w-full overflow-hidden bg-[#1D2838]">
       <div className="relative h-[460px] sm:h-[520px] lg:h-[580px] w-full">
         {SLIDES.map((item, idx) => (
           <div
@@ -79,7 +71,7 @@ export function HeroSlideshow({
               referrerPolicy="no-referrer"
               className="h-full w-full object-cover object-center"
             />
-            <div className="absolute inset-0 bg-gradient-to-r from-black/75 via-black/45 to-black/15" />
+            <div className="absolute inset-0 bg-gradient-to-r from-black/78 via-black/48 to-black/15" />
           </div>
         ))}
 
@@ -89,7 +81,7 @@ export function HeroSlideshow({
             <p className="text-xs sm:text-sm font-medium tracking-[0.18em] uppercase text-[#F49557]">
               {slide.kicker}
             </p>
-            <h1 className="mt-3 text-3xl sm:text-5xl lg:text-[54px] font-semibold leading-[1.08] tracking-tight text-balance">
+            <h1 className="mt-3 text-3xl sm:text-5xl lg:text-[52px] font-semibold leading-[1.08] tracking-tight text-balance">
               {slide.title}
             </h1>
             <p className="mt-4 text-sm sm:text-base leading-relaxed text-white/88 max-w-lg">
@@ -98,24 +90,24 @@ export function HeroSlideshow({
             <div className="mt-7 flex flex-wrap items-center gap-4">
               <button
                 type="button"
-                onClick={handleCta}
+                onClick={() => onOpenEnquiry(slide.formatPrefill)}
                 className="inline-flex items-center gap-2 rounded-md bg-[#F49557] px-6 py-3 text-sm font-semibold text-[#1A0000] hover:bg-[#f6a571] transition-colors cursor-pointer whitespace-nowrap"
               >
-                <span>{slide.ctaLabel}</span>
+                <span>{slide.primaryLabel}</span>
                 <ArrowRight className="h-4 w-4" />
               </button>
               <button
                 type="button"
-                onClick={() => onShopCollection('paint-by-number')}
+                onClick={onExploreGallery}
                 className="inline-flex items-center rounded-md border border-white/45 bg-black/25 px-5 py-3 text-sm font-medium text-white backdrop-blur-xs hover:bg-white/15 transition-colors cursor-pointer whitespace-nowrap"
               >
-                Explore Paint By Number
+                {slide.secondaryLabel}
               </button>
             </div>
           </div>
         </div>
 
-        {/* Navigation Arrows */}
+        {/* Slide Arrows */}
         <button
           type="button"
           onClick={() => setCurrent((prev) => (prev - 1 + SLIDES.length) % SLIDES.length)}
